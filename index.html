@@ -1,0 +1,2015 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>奶奶的肌少症——家庭參考資料</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
+<script>
+  // Google Fonts 載入失敗時的 fallback 偵測
+  document.addEventListener('DOMContentLoaded', () => {
+    const test = document.createElement('span');
+    test.style.cssText = 'font-family:Sora;position:absolute;visibility:hidden';
+    test.textContent = 'test';
+    document.body.appendChild(test);
+    setTimeout(() => {
+      if (test.offsetWidth === 0) {
+        document.documentElement.style.setProperty('--font-sans', 'system-ui, -apple-system, "Helvetica Neue", sans-serif');
+        document.documentElement.style.setProperty('--font-display', 'system-ui, -apple-system, "Helvetica Neue", sans-serif');
+      }
+      document.body.removeChild(test);
+    }, 3000);
+  });
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"
+  onerror="document.head.insertAdjacentHTML('beforeend','<script src=https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js><\/script>')">
+</script>
+<style>
+:root {
+  /* Base */
+  --bg:        #ffffff;
+  --bg-soft:   #f2f6fb;
+  --bg-card:   #ffffff;
+  --border:    #d8e4f0;
+  --border-md: #bdd0e8;
+
+  /* Text */
+  --text:      #111827;
+  --text-dim:  #2e3d5a;
+  --text-muted:#5e7296;
+
+  /* Primary — blue */
+  --gold:        #1a5fad;
+  --gold-light:  #2e80d8;
+  --gold-pale:   #edf4fc;
+  --gold-border: #a8cce8;
+
+  /* Warning — red */
+  --warn:        #b83232;
+  --warn-pale:   #fdf0f0;
+  --warn-border: #edbbbb;
+
+  /* Positive — green */
+  --green:       #177a48;
+  --green-pale:  #eaf7f1;
+  --green-border:#96d4b4;
+
+  /* Mid — teal */
+  --amber:       #0f7888;
+  --amber-pale:  #ebf6f8;
+  --amber-border:#8dd0d8;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  font-family: 'Noto Sans TC', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── HERO ── */
+.hero {
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--border);
+  padding: 80px 40px 72px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--green), transparent);
+}
+
+.hero-inner { max-width: 860px; margin: 0 auto; position: relative; }
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-family: 'Sora', sans-serif;
+  font-weight: 600;
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: fadeUp 0.5s 0.1s forwards;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  width: 28px; height: 1.5px;
+  background: var(--gold);
+}
+
+.hero h1 {
+  font-family: 'Sora', sans-serif;
+  font-size: clamp(28px, 4.5vw, 52px);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: fadeUp 0.5s 0.25s forwards;
+}
+
+.hero h1 em {
+  font-style: normal;
+  color: var(--gold);
+  font-family: 'Noto Serif TC', 'Noto Sans TC', serif;
+  font-weight: 700;
+}
+
+.hero-sub {
+  font-size: 18px;
+  color: var(--text-dim);
+  max-width: 540px;
+  line-height: 1.8;
+  font-weight: 300;
+  margin-bottom: 44px;
+  opacity: 0;
+  animation: fadeUp 0.5s 0.4s forwards;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--border-md);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg-card);
+  opacity: 0;
+  animation: fadeUp 0.5s 0.55s forwards;
+}
+
+.hero-meta-item {
+  padding: 16px 24px;
+  border-right: 1px solid var(--border);
+  flex: 1;
+  min-width: 160px;
+}
+
+.hero-meta-item:last-child { border-right: none; }
+
+.hero-meta-label {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-family: 'Sora', sans-serif;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.hero-meta-val { font-size: 16px; color: var(--text); font-weight: 400; }
+
+/* ── NAV ── */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 40px;
+}
+
+.nav-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-inner::-webkit-scrollbar { display: none; }
+
+.nav-link {
+  padding: 15px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-muted);
+  white-space: nowrap;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+  font-family: 'Sora', sans-serif;
+  letter-spacing: 0.03em;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+
+/* ── MAIN ── */
+.main { max-width: 860px; margin: 0 auto; padding: 0 40px 100px; }
+
+/* ── SECTION ── */
+.section { padding-top: 72px; }
+
+.section-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-num {
+  font-family: 'Sora', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  background: var(--gold-pale);
+  border: 1px solid var(--gold-border);
+  padding: 4px 10px;
+  border-radius: 4px;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+.section-title {
+  font-family: 'Sora', sans-serif;
+  font-size: clamp(18px, 2.4vw, 26px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.section-title small {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+/* ── CORE MSG ── */
+.core-msg {
+  background: var(--gold-pale);
+  border-left: 4px solid var(--gold);
+  padding: 16px 22px;
+  border-radius: 0 8px 8px 0;
+  margin-bottom: 24px;
+  font-size: 16px;
+  color: var(--text-dim);
+  line-height: 1.7;
+}
+
+.core-msg strong { color: var(--gold); font-weight: 600; }
+
+/* ── BODY ── */
+.body { font-size: 17px; color: var(--text-dim); line-height: 1.9; margin-bottom: 20px; }
+.body strong { color: var(--text); font-weight: 600; }
+
+/* ── STAT CARDS ── */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(176px, 1fr));
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--gold);
+  border-radius: 8px;
+  padding: 18px 20px;
+  transition: box-shadow 0.2s;
+}
+
+.stat-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+.stat-card.danger { border-top-color: var(--warn); }
+.stat-card.amber  { border-top-color: var(--gold-light); }
+
+.stat-num {
+  font-family: 'Sora', sans-serif;
+  font-size: 34px;
+  font-weight: 800;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+}
+
+.stat-card.danger .stat-num { color: var(--warn); }
+
+.stat-label { font-size: 15px; color: var(--text-muted); line-height: 1.6; }
+
+/* ── CHAIN ── */
+.chain-wrap {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px;
+  margin: 24px 0;
+}
+
+.chain-title {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-family: 'Sora', sans-serif;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.chain-desktop {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+}
+
+.chain-node { flex: 1; }
+
+.chain-node-inner {
+  background: var(--bg-card);
+  border: 1px solid var(--border-md);
+  border-radius: 7px;
+  padding: 14px 10px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-dim);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s;
+  cursor: default;
+  line-height: 1.4;
+}
+
+.chain-node:hover .chain-node-inner {
+  border-color: var(--warn-border);
+  color: var(--warn);
+  background: var(--warn-pale);
+}
+
+.chain-arrow-wrap {
+  display: flex;
+  align-items: center;
+  padding: 0 4px;
+  flex-shrink: 0;
+  color: var(--warn);
+  opacity: 0.5;
+}
+
+.chain-mobile { display: none; flex-direction: column; gap: 0; }
+
+.chain-mobile-node {
+  background: var(--bg-card);
+  border: 1px solid var(--border-md);
+  border-radius: 7px;
+  padding: 14px 16px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-dim);
+  text-align: center;
+}
+
+.chain-mobile-arrow {
+  display: flex;
+  justify-content: center;
+  padding: 4px 0;
+  color: var(--warn);
+  opacity: 0.45;
+  font-size: 18px;
+}
+
+/* ── CHART WRAP ── */
+.chart-wrap {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px 28px;
+  margin: 24px 0;
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.chart-title {
+  font-family: 'Sora', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.chart-sub { font-size: 14px; color: var(--text-muted); margin-top: 4px; }
+
+.chart-legend {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.legend-dot {
+  width: 8px; height: 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.chart-canvas-wrap { position: relative; width: 100%; }
+
+/* ── TABLE ── */
+.table-wrap {
+  overflow-x: auto;
+  margin: 24px 0;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+table { width: 100%; border-collapse: collapse; font-size: 16px; }
+
+thead { background: var(--bg-soft); }
+
+thead th {
+  padding: 13px 16px;
+  text-align: left;
+  font-family: 'Sora', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 600;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border-md);
+}
+
+tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s;
+}
+
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: var(--bg-soft); }
+
+tbody td { padding: 12px 16px; color: var(--text-dim); vertical-align: middle; }
+tbody td:first-child { font-weight: 600; color: var(--text); }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: 'Sora', sans-serif;
+}
+
+.badge.good { background: var(--green-pale); color: var(--green); border: 1px solid var(--green-border); }
+.badge.mid  { background: var(--amber-pale); color: var(--amber); border: 1px solid var(--amber-border); }
+.badge.bad  { background: var(--warn-pale);  color: var(--warn);  border: 1px solid var(--warn-border);  }
+
+/* ── WARNING ── */
+.warning {
+  background: var(--warn-pale);
+  border: 1px solid var(--warn-border);
+  border-left: 3px solid var(--warn);
+  border-radius: 0 8px 8px 0;
+  padding: 18px 22px;
+  margin: 24px 0;
+}
+
+.warning-label {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--warn);
+  font-family: 'Sora', sans-serif;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.warning p { font-size: 16px; color: #5a2020; line-height: 1.75; }
+.warning strong { color: var(--warn); font-weight: 600; }
+
+/* ── HIGHLIGHT ── */
+.highlight {
+  background: var(--gold-pale);
+  border: 1px solid var(--gold-border);
+  border-radius: 10px;
+  padding: 22px 26px;
+  margin: 24px 0;
+}
+
+.highlight p { font-size: 17px; color: var(--text-dim); line-height: 1.85; }
+.highlight strong { color: var(--gold); font-weight: 700; }
+
+/* ── COST GRID ── */
+.cost-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.cost-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg-card);
+}
+
+.cost-head {
+  padding: 14px 18px;
+  font-family: 'Sora', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cost-head.green { background: var(--green-pale); color: var(--green); border-bottom: 1px solid var(--green-border); }
+.cost-head.red   { background: var(--warn-pale);  color: var(--warn);  border-bottom: 1px solid var(--warn-border); }
+
+.cost-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 11px 18px;
+  border-bottom: 1px solid var(--border);
+  font-size: 15px;
+  gap: 12px;
+}
+
+.cost-row:last-child { border-bottom: none; }
+.cost-row span:first-child { color: var(--text-dim); }
+.cost-row span:last-child { font-weight: 600; color: var(--text); font-family: 'Sora', sans-serif; white-space: nowrap; }
+
+.cost-total {
+  padding: 13px 18px;
+  background: var(--bg-soft);
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 15px;
+  border-top: 1px solid var(--border);
+  font-family: 'Sora', sans-serif;
+  gap: 12px;
+}
+
+/* ── ACTION LIST ── */
+.action-list { list-style: none; margin: 16px 0; }
+
+.action-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 16px;
+  color: var(--text-dim);
+  line-height: 1.65;
+}
+
+.action-list li:last-child { border-bottom: none; }
+.action-list li strong { color: var(--text); font-weight: 600; }
+
+.action-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+  margin-top: 8px;
+}
+
+/* ── SOURCES ── */
+.sources {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--border-md);
+}
+
+.sources-label {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-family: 'Sora', sans-serif;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.source-item {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 5px;
+  padding-left: 14px;
+  position: relative;
+  line-height: 1.6;
+}
+
+.source-item::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+  opacity: 0.6;
+}
+
+/* ── DIVIDER ── */
+.divider { border: none; border-top: 1px solid var(--border); margin-top: 0; }
+
+/* ── SECTION-NUM VARIANTS ── */
+.section-num.warn  { color: var(--warn);  background: var(--warn-pale);  border-color: var(--warn-border);  }
+.section-num.green { color: var(--green); background: var(--green-pale); border-color: var(--green-border); }
+.section-num.teal  { color: var(--amber); background: var(--amber-pale); border-color: var(--amber-border); }
+
+/* ── SECTION-HEADER BORDER VARIANTS ── */
+.section-header.warn  { border-bottom-color: var(--warn-border);  }
+.section-header.green { border-bottom-color: var(--green-border); }
+.section-header.teal  { border-bottom-color: var(--amber-border); }
+
+/* ── SECTION-TITLE SMALL VARIANTS ── */
+.section-title small.warn  { color: var(--warn);  }
+.section-title small.green { color: var(--green); }
+.section-title small.teal  { color: var(--amber); }
+
+/* ── CORE-MSG VARIANTS ── */
+.core-msg.warn  { background: var(--warn-pale);  border-left-color: var(--warn);  }
+.core-msg.warn  strong { color: var(--warn); }
+.core-msg.green { background: var(--green-pale); border-left-color: var(--green); }
+.core-msg.green strong { color: var(--green); }
+.core-msg.teal  { background: var(--amber-pale); border-left-color: var(--amber); }
+.core-msg.teal  strong { color: var(--amber); }
+
+/* ── STAT-CARD VARIANTS ── */
+.stat-card.green { border-top-color: var(--green); }
+.stat-card.green .stat-num { color: var(--green); }
+.stat-card.teal  { border-top-color: var(--amber); }
+.stat-card.teal  .stat-num { color: var(--amber); }
+
+/* ── HIGHLIGHT VARIANTS ── */
+.highlight.green { background: var(--green-pale); border-color: var(--green-border); }
+.highlight.green strong { color: var(--green); }
+.highlight.teal  { background: var(--amber-pale); border-color: var(--amber-border); }
+.highlight.teal  strong { color: var(--amber); }
+
+/* ── ACTION-DOT VARIANTS ── */
+.action-dot.green { background: var(--green); }
+.action-dot.teal  { background: var(--amber); }
+.action-dot.warn  { background: var(--warn); }
+
+/* ── SOURCES VARIANTS ── */
+.sources.warn  .source-item::before { color: var(--warn);  opacity: 0.7; }
+.sources.green .source-item::before { color: var(--green); opacity: 0.7; }
+.sources.teal  .source-item::before { color: var(--amber); opacity: 0.7; }
+
+/* ── TIER GRID ── */
+.tier-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  margin: 24px 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.tier-card {
+  padding: 22px 18px;
+  border-right: 1px solid var(--border);
+  background: var(--bg-card);
+}
+.tier-card:last-child { border-right: none; }
+.tier-badge-row { margin-bottom: 10px; }
+.tier-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 4px;
+  font-family: 'Sora', sans-serif;
+  letter-spacing: 0.05em;
+}
+.tier-badge.t1 { background: var(--green-pale);  color: var(--green);  border: 1px solid var(--green-border); }
+.tier-badge.t2 { background: var(--amber-pale);  color: var(--amber);  border: 1px solid var(--amber-border); }
+.tier-badge.t3 { background: var(--warn-pale);   color: var(--warn);   border: 1px solid var(--warn-border);  }
+.tier-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.tier-list {
+  list-style: none;
+  margin-bottom: 14px;
+}
+.tier-list li {
+  font-size: 14px;
+  color: var(--text-dim);
+  line-height: 1.7;
+  padding: 3px 0 3px 14px;
+  position: relative;
+}
+.tier-list li::before {
+  content: '·';
+  position: absolute;
+  left: 4px;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+.tier-indicator {
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'Sora', sans-serif;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-md);
+  line-height: 1.55;
+}
+.tier-indicator.good    { color: var(--green); }
+.tier-indicator.caution { color: var(--amber); }
+.tier-indicator.danger  { color: var(--warn);  }
+
+/* ── PERSONAL NOTE ── */
+.personal-note {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--amber);
+  border-radius: 0 10px 10px 0;
+  padding: 24px 28px;
+  margin: 24px 0;
+}
+.personal-note-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--amber);
+  font-family: 'Sora', sans-serif;
+  margin-bottom: 20px;
+}
+.personal-note-item {
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+.personal-note-item:last-child {
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: none;
+}
+.personal-note-item-head {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.personal-note-item p {
+  font-size: 15px;
+  color: var(--text-dim);
+  line-height: 1.88;
+}
+
+@media (max-width: 640px) {
+  .tier-grid { grid-template-columns: 1fr; }
+  .tier-card { border-right: none; border-bottom: 1px solid var(--border); }
+  .tier-card:last-child { border-bottom: none; }
+}
+
+/* ── CLOSING ── */
+.closing {
+  background: var(--bg-soft);
+  border-top: 1px solid var(--border);
+  padding: 88px 40px;
+  text-align: center;
+  position: relative;
+}
+
+.closing::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, transparent 5%, var(--gold) 35%, var(--green) 65%, transparent 95%);
+}
+
+.closing-inner { max-width: 520px; margin: 0 auto; }
+
+.closing-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, var(--gold), var(--green));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-family: 'Sora', sans-serif;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.closing p {
+  font-family: 'Noto Serif TC', serif;
+  font-size: clamp(15px, 1.8vw, 19px);
+  color: var(--text-dim);
+  line-height: 2.2;
+  font-weight: 300;
+}
+
+.closing-cta {
+  display: inline-block;
+  margin-top: 32px;
+  padding: 13px 32px;
+  background: var(--gold);
+  border-radius: 7px;
+  font-family: 'Sora', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.03em;
+}
+
+/* ── PROGRESS BAR ── */
+.progress-bar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  z-index: 300;
+  transition: width 0.1s linear;
+  pointer-events: none;
+}
+
+/* ── SECTION ALTERNATING ── */
+.section-alt {
+  background: var(--bg-soft);
+  margin: 0 -40px;
+  padding-left: 40px;
+  padding-right: 40px;
+}
+@media (max-width: 640px) {
+  .section-alt { margin: 0 -20px; padding-left: 20px; padding-right: 20px; }
+}
+
+/* ── ANNOTATIONS ── */
+.chart-annotation {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+}
+.chart-annotation-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.ann-line {
+  width: 24px;
+  height: 2px;
+  flex-shrink: 0;
+}
+.ann-line.solid { background: #b83232; }
+.ann-line.dashed {
+  background: repeating-linear-gradient(90deg, #177a48 0px, #177a48 5px, transparent 5px, transparent 9px);
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 640px) {
+  .hero { padding: 52px 20px 56px; }
+  .hero-meta { flex-direction: column; }
+  .hero-meta-item { border-right: none; border-bottom: 1px solid var(--border); }
+  .hero-meta-item:last-child { border-bottom: none; }
+  .nav { padding: 0 20px; }
+  .main { padding: 0 20px 80px; }
+  .closing { padding: 56px 20px; }
+  .stat-row { grid-template-columns: 1fr 1fr; }
+  .cost-grid { grid-template-columns: 1fr; }
+  .chain-desktop { display: none; }
+  .chain-mobile { display: flex; }
+  .chart-wrap { padding: 18px 14px; }
+  .cost-row { flex-direction: column; gap: 2px; }
+  .cost-row span:last-child { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">家庭參考資料 · 醫療與照護決策</div>
+    <h1>奶奶的肌少症<br><em>我們現在就要做決定</em></h1>
+    <p class="hero-sub">本文件整理肌少症的醫學實證、跌倒後退化機制、照護選項比較，以及家庭負荷分析，供家人共同參考討論。</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">當事人</div>
+        <div class="hero-meta-val">奶奶，80 歲</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">近況</div>
+        <div class="hero-meta-val">日前跌倒，出現明顯身體功能退化</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">文件目的</div>
+        <div class="hero-meta-val">評估可介入選項，討論家庭共同行動</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-link" href="#s1">01 開場</a>
+    <a class="nav-link" href="#s2">02 肌少症</a>
+    <a class="nav-link" href="#s3">03 斷崖退化</a>
+    <a class="nav-link" href="#s4">04 臥床年數</a>
+    <a class="nav-link" href="#s5">05 家人負荷</a>
+    <a class="nav-link" href="#s6">06 選項比較</a>
+    <a class="nav-link" href="#s7">07 成本與尊嚴</a>
+    <a class="nav-link" href="#s8">08 結論</a>
+  </div>
+</nav>
+
+<main class="main">
+
+<!-- S1 -->
+<section class="section reveal" id="s1">
+  <div class="section-header warn">
+    <span class="section-num warn">01</span>
+    <h2 class="section-title"><small class="warn">開場</small>一次跌倒，為什麼讓我們需要立刻討論？</h2>
+  </div>
+  <div class="core-msg warn">跌倒是肌少症惡化的重要轉折點。80歲後的恢復能力已大幅下降，<strong>此時的介入窗口至關重要</strong>。</div>
+  <p class="body">奶奶目前80歲，日前跌倒後出現明顯的身體功能退化。此次討論目的，是在功能曲線進一步下滑前，共同評估可介入的選項，並達成行動共識。</p>
+  <div class="stat-row">
+    <div class="stat-card danger">
+      <div class="stat-num">30%</div>
+      <div class="stat-label">台灣65歲以上長者每年跌倒發生率，80歲以上顯著更高</div>
+    </div>
+    <div class="stat-card danger">
+      <div class="stat-num">40–73%</div>
+      <div class="stat-label">高齡者跌倒後發生「跌倒後症候群」的比例，導致肌力加速流失</div>
+    </div>
+    <div class="stat-card danger">
+      <div class="stat-num">#2</div>
+      <div class="stat-label">跌倒為台灣65歲以上事故傷害死亡第二大原因</div>
+    </div>
+  </div>
+  <div class="sources warn">
+    <div class="sources-label">資料來源</div>
+    <div class="source-item">衛生福利部國民健康署，高齡友善健康照護報告</div>
+    <div class="source-item">衛福部死因統計，2022</div>
+    <div class="source-item">Scheffer et al., <em>Age and Ageing</em>, 2008</div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- S2 -->
+<section class="section reveal" id="s2">
+  <div class="section-header warn">
+    <span class="section-num warn">02</span>
+    <h2 class="section-title"><small class="warn">疾病認識</small>肌少症是什麼？為什麼危險？</h2>
+  </div>
+  <div class="core-msg warn">肌少症不是正常老化，而是<strong>會啟動惡性循環的疾病</strong>——一旦跌倒，風險將急劇升高。</div>
+  <p class="body">肌少症（Sarcopenia）由歐洲肌少症工作小組（EWGSOP2）正式定義，需同時符合三項條件：<strong>肌肉量減少＋肌力下降＋身體功能障礙</strong>。三者同時出現即為「重度肌少症」，與跌倒、失能、死亡率顯著相關。</p>
+  <div class="chain-wrap">
+    <div class="chain-title">惡性循環機制</div>
+    <div class="chain-desktop">
+      <div class="chain-node"><div class="chain-node-inner">肌肉流失</div></div>
+      <div class="chain-arrow-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="chain-node"><div class="chain-node-inner">活動力下降</div></div>
+      <div class="chain-arrow-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="chain-node"><div class="chain-node-inner">熱量攝取<br>減少</div></div>
+      <div class="chain-arrow-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="chain-node"><div class="chain-node-inner">肌肉合成<br>不足</div></div>
+      <div class="chain-arrow-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="chain-node"><div class="chain-node-inner">肌肉進一步<br>流失</div></div>
+    </div>
+    <div class="chain-mobile">
+      <div class="chain-mobile-node">肌肉流失</div><div class="chain-mobile-arrow">↓</div>
+      <div class="chain-mobile-node">活動力下降</div><div class="chain-mobile-arrow">↓</div>
+      <div class="chain-mobile-node">熱量攝取減少</div><div class="chain-mobile-arrow">↓</div>
+      <div class="chain-mobile-node">肌肉合成不足</div><div class="chain-mobile-arrow">↓</div>
+      <div class="chain-mobile-node">肌肉進一步流失</div>
+    </div>
+  </div>
+  <div class="stat-row">
+    <div class="stat-card danger">
+      <div class="stat-num">2.65×</div>
+      <div class="stat-label">肌少症患者跌倒風險，為一般老人的2.65倍</div>
+    </div>
+    <div class="stat-card danger">
+      <div class="stat-num">3.6×</div>
+      <div class="stat-label">重度肌少症患者死亡率，為無肌少症老人的3.6倍</div>
+    </div>
+  </div>
+  <div class="sources warn">
+    <div class="sources-label">資料來源</div>
+    <div class="source-item">Cruz-Jentoft et al., <em>Age and Ageing</em>, EWGSOP2, 2019</div>
+    <div class="source-item">Yeung et al., <em>Journal of the American Medical Directors Association</em>, 2019</div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- S3 -->
+<section class="section reveal" id="s3">
+  <div class="section-header warn">
+    <span class="section-num warn">03</span>
+    <h2 class="section-title"><small class="warn">退化機制</small>跌倒，會讓退化變成斷崖</h2>
+  </div>
+  <div class="core-msg warn">跌倒後的退化不是緩坡，是<strong>斷崖</strong>——每一個環節都會加速下一個環節的惡化，且往往難以逆轉。</div>
+  <div class="chain-wrap">
+    <div class="chain-title">跌倒後的典型退化鏈</div>
+    <div class="chain-desktop">
+      <div class="chain-node"><div class="chain-node-inner">跌倒 /<br>骨折</div></div>
+      <div class="chain-arrow-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="chain-node"><div class="chain-node-inner">臥床<br>制動</div></div>
+      <div class="chain-arrow-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="chain-node"><div class="chain-node-inner">肌肉<br>加速流失</div></div>
+      <div class="chain-arrow-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="chain-node"><div class="chain-node-inner">心肺<br>功能下降</div></div>
+      <div class="chain-arrow-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="chain-node"><div class="chain-node-inner">認知<br>退化</div></div>
+      <div class="chain-arrow-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="chain-node"><div class="chain-node-inner">完全依賴<br>照護</div></div>
+    </div>
+    <div class="chain-mobile">
+      <div class="chain-mobile-node">跌倒 / 骨折</div><div class="chain-mobile-arrow">↓</div>
+      <div class="chain-mobile-node">臥床制動</div><div class="chain-mobile-arrow">↓</div>
+      <div class="chain-mobile-node">肌肉加速流失</div><div class="chain-mobile-arrow">↓</div>
+      <div class="chain-mobile-node">心肺功能下降</div><div class="chain-mobile-arrow">↓</div>
+      <div class="chain-mobile-node">認知退化</div><div class="chain-mobile-arrow">↓</div>
+      <div class="chain-mobile-node">完全依賴照護</div>
+    </div>
+  </div>
+  <div class="chart-wrap">
+    <div class="chart-header">
+      <div>
+        <div class="chart-title">預期 vs 現實——功能退化的斷崖</div>
+        <div class="chart-sub">一般人以為退化是緩坡；實際上跌倒之後是懸崖式驟降</div>
+      </div>
+      <div class="chart-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#177a48;opacity:0.85"></div>一般人預期（緩慢退化）</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#b83232"></div>實際情況（跌倒後驟降）</div>
+      </div>
+    </div>
+    <div class="chart-canvas-wrap" style="height:260px">
+      <canvas id="cliffChart"></canvas>
+    </div>
+    <div class="chart-annotation">
+      <div class="chart-annotation-item">
+        <div class="ann-line dashed"></div>
+        <span>一般人預期：緩慢線性退化</span>
+      </div>
+      <div class="chart-annotation-item" style="margin-left:12px">
+        <div class="ann-line solid"></div>
+        <span>實際情況：跌倒後功能驟降，短期內可能難以逆轉</span>
+      </div>
+    </div>
+  </div>
+  <div class="stat-row">
+    <div class="stat-card danger">
+      <div class="stat-num">3–5×</div>
+      <div class="stat-label">臥床期間肌肉每週流失速率，為正常老化的3～5倍</div>
+    </div>
+    <div class="stat-card danger">
+      <div class="stat-num">20–30%</div>
+      <div class="stat-label">髖部骨折後一年內死亡率</div>
+    </div>
+    <div class="stat-card danger">
+      <div class="stat-num">50%</div>
+      <div class="stat-label">髖部骨折後能恢復至骨折前行走能力的患者比例</div>
+    </div>
+    <div class="stat-card danger">
+      <div class="stat-num">&lt;20%</div>
+      <div class="stat-label">80歲以上骨折後能達到完全功能恢復的比例</div>
+    </div>
+  </div>
+  <div class="sources warn">
+    <div class="sources-label">資料來源</div>
+    <div class="source-item">Abrahamsen et al., <em>Journal of Bone and Mineral Research</em>, 2009</div>
+    <div class="source-item">Magaziner et al., <em>Journal of Gerontology</em>, 2000</div>
+    <div class="source-item">Beaupre et al., <em>Journal of the American Geriatrics Society</em>, 2005</div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- S4 -->
+<section class="section reveal" id="s4">
+  <div class="section-header teal">
+    <span class="section-num teal">04</span>
+    <h2 class="section-title"><small class="teal">生命品質</small>臥床的人生——不是活多久，是怎麼活</h2>
+  </div>
+  <div class="core-msg teal">台灣女性平均有 <strong>8.6年</strong> 處於失能或高度依賴狀態。這段時間的生活品質與尊嚴，值得我們正視。</div>
+
+  <div class="stat-row" style="margin-bottom:0">
+    <div class="stat-card teal">
+      <div class="stat-num">84 歲</div>
+      <div class="stat-label">台灣女性平均壽命</div>
+    </div>
+    <div class="stat-card teal">
+      <div class="stat-num">75.4 歲</div>
+      <div class="stat-label">台灣女性健康餘命<br>（能自主生活的年數）</div>
+    </div>
+    <div class="stat-card danger">
+      <div class="stat-num">8.6 年</div>
+      <div class="stat-label">兩者落差——失能或高度依賴照護的時間</div>
+    </div>
+  </div>
+
+  <div class="chart-wrap">
+    <div class="chart-header">
+      <div>
+        <div class="chart-title">壽命 vs 健康餘命落差（台灣女性）</div>
+        <div class="chart-sub">健康餘命指能夠自主生活的年數；兩者落差即為失能期間</div>
+      </div>
+      <div class="chart-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#1a5fad"></div>健康餘命</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#b83232"></div>失能期間</div>
+      </div>
+    </div>
+    <div class="chart-canvas-wrap" style="height:190px">
+      <canvas id="lifespanChart"></canvas>
+    </div>
+  </div>
+
+  <p class="body">失能不是非此即彼，而是功能的漸進滑落。跌倒後若未積極介入，身體功能可能在數月內從「有限自主」滑向「需固定協助」。以下三個層次說明每個階段的日常現實，以及積極介入的目標所在。</p>
+
+  <div class="tier-grid">
+    <div class="tier-card">
+      <div class="tier-badge-row"><span class="tier-badge t1">輕度依賴</span></div>
+      <div class="tier-title">仍能自主生活</div>
+      <ul class="tier-list">
+        <li>能獨立移動、如廁、進食</li>
+        <li>需協助備藥、財務等複雜事務</li>
+        <li>仍能照顧爺爺的基本日常需求</li>
+        <li>可在家中維持原有生活節奏</li>
+      </ul>
+      <div class="tier-indicator good">✓ 積極介入的目標：維持在此層</div>
+    </div>
+    <div class="tier-card">
+      <div class="tier-badge-row"><span class="tier-badge t2">中度依賴</span></div>
+      <div class="tier-title">日常需固定協助</div>
+      <ul class="tier-list">
+        <li>行走需輔助器具或他人攙扶</li>
+        <li>穿衣、沐浴、進食需他人協助</li>
+        <li>無法繼續照顧爺爺</li>
+        <li>需新增固定照護人力</li>
+      </ul>
+      <div class="tier-indicator caution">⚠ 跌倒後未介入，可能在數月內進入此層</div>
+    </div>
+    <div class="tier-card">
+      <div class="tier-badge-row"><span class="tier-badge t3">重度依賴</span></div>
+      <div class="tier-title">需全天候照護</div>
+      <ul class="tier-list">
+        <li>長時間臥床，無法自主移動</li>
+        <li>進食、如廁完全需他人協助</li>
+        <li>完全失去照顧他人的能力</li>
+        <li>進住護理機構的高風險期</li>
+      </ul>
+      <div class="tier-indicator danger">✗ 中度期未有效介入，將持續惡化</div>
+    </div>
+  </div>
+
+  <div class="personal-note">
+    <div class="personal-note-label">奶奶的個人風險因子</div>
+    <div class="personal-note-item">
+      <div class="personal-note-item-head">① 長期照顧者壓力（Caregiver Burden）</div>
+      <p>奶奶長期承擔照顧爺爺的責任，在持續的心理與體力負荷下，已出現焦慮症狀。研究顯示，長期照顧失能配偶的老人，自身出現憂鬱的風險是一般老人的 2.4 倍以上——奶奶的焦慮，正是這種慢性壓力長期積累的反映。失能，將為一個原本已承受過重負荷的人，再加上一層極難承受的打擊。</p>
+    </div>
+    <div class="personal-note-item">
+      <div class="personal-note-item-head">② 雙重角色的驟然崩解</div>
+      <p>奶奶的自我認同在很大程度上建立在「照顧爺爺、維持家庭」這個角色上。一旦失能，她不只是失去行動能力，而是同時失去「照顧者」的角色，並被迫轉為需要被照顧的對象——這種身份的驟然逆轉，對已有焦慮基礎的人而言，是心理健康研究中記錄的高風險情境，可能急速惡化焦慮與憂鬱症狀。</p>
+    </div>
+    <div class="personal-note-item">
+      <div class="personal-note-item-head">③ 未被說出的需求</div>
+      <p>奶奶不喜歡麻煩家人，許多照顧需求是隱性的。這種傾向在身體健康時尚在可控範圍；一旦失能，需求將倍增，但她的沉默可能讓這些需求長期被忽視，導致身心狀況持續惡化，而家人卻未能及時察覺與介入。</p>
+    </div>
+  </div>
+
+  <div class="highlight">
+    <p>奶奶已在「健康餘命」的時光裡，將大半精力交給了照顧爺爺。她沒有真正為自己的晚年生活——沒有屬於自己的興趣、旅行、或只是一段真正的休息。</p>
+    <p style="margin-top:14px">若有一天不再需要照顧爺爺，一個能夠行走、能夠出門、能夠自主生活的身體，是一個人走過餘生最重要的基礎。</p>
+    <p style="margin-top:14px">若到那一天，奶奶的身體已因失能而高度依賴照護，我不希望她帶著哀傷，在護理機構的病床上度過剩餘的歲月。<strong>我們有機會讓這件事不要發生。而這個機會，現在還在。</strong></p>
+  </div>
+
+  <div class="sources teal">
+    <div class="sources-label">資料來源</div>
+    <div class="source-item">衛生福利部國民健康署，健康餘命統計，2022</div>
+    <div class="source-item">衛福部長期照顧十年計畫2.0執行報告，2022</div>
+    <div class="source-item">Djernes, <em>Acta Psychiatrica Scandinavica</em>, 2006（失能老人憂鬱症盛行率）</div>
+    <div class="source-item">Pinquart & Sörensen, <em>Journal of Gerontology</em>, 2003（照顧者壓力與憂鬱風險）</div>
+    <div class="source-item">Stathi et al., <em>Journal of Aging and Physical Activity</em>, 2012（自主能力與心理健康）</div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- S5 -->
+<section class="section reveal" id="s5">
+  <div class="section-header warn">
+    <span class="section-num warn">05</span>
+    <h2 class="section-title"><small class="warn">家庭系統</small>家人會承受什麼？</h2>
+  </div>
+  <div class="core-msg warn">我們家目前的照護平衡，建立在奶奶還能撐著的前提上——而這個前提，比想像中<strong>脆弱</strong>。</div>
+  <p class="body"><strong>目前的平衡：</strong>家中已有印傭協助日常，奶奶能自行負擔相關開銷，這是很多家庭沒有的條件。然而，這個系統的核心支撐仍然是奶奶本人——因為爺爺的照護責任目前也由奶奶承擔。</p>
+  <p class="body"><strong>外傭法規與實務的限制：</strong></p>
+  <ul class="action-list">
+    <li><div class="action-dot warn"></div><div>依勞動部規定，外籍家庭看護工聘僱對象為<strong>單一被照顧者</strong>，同時照護兩位失能長輩在法規上不符資格</div></li>
+    <li><div class="action-dot warn"></div><div>即使撇除法規，<strong>一名照顧者同時照護兩位失能老人在體力與時間上亦不可行</strong>——每位失能老人每日即需數小時的專注照護</div></li>
+    <li><div class="action-dot warn"></div><div>奶奶一旦失能，家中<strong>至少需要新增一名照顧人力</strong>，無論是另聘外傭、申請長照資源，或由子女輪流承擔</div></li>
+  </ul>
+  <p class="body"><strong>台灣家人的現實處境：</strong></p>
+  <ul class="action-list">
+    <li><div class="action-dot warn"></div><div><strong>姑姑：</strong>健康因素，難以承擔長期或突發性的照護責任</div></li>
+    <li><div class="action-dot warn"></div><div><strong>我：</strong>必須兼顧全職工作，無法在奶奶發生意外時即時提供協助</div></li>
+  </ul>
+  <div class="stat-row">
+    <div class="stat-card danger">
+      <div class="stat-num">8–12h</div>
+      <div class="stat-label">失能老人每日所需照護時數</div>
+    </div>
+    <div class="stat-card danger">
+      <div class="stat-num">40–50%</div>
+      <div class="stat-label">長期照顧者出現憂鬱症狀的比例</div>
+    </div>
+    <div class="stat-card danger">
+      <div class="stat-num">2.4×</div>
+      <div class="stat-label">照顧者罹患憂鬱症的風險，是一般人的2.4倍</div>
+    </div>
+  </div>
+  <div class="warning">
+    <div class="warning-label">⚠ 結論性警示</div>
+    <p>奶奶目前同時是<strong>被照顧者</strong>，也是<strong>爺爺的主要照顧者</strong>。現有的照護網絡在面對突發狀況時幾乎沒有緩衝空間。奶奶一旦失能，爺爺的照護缺口將立即出現，且將直接落在子女身上。<strong>這不是未來的風險，是現在已經存在的脆弱點。</strong></p>
+  </div>
+  <div class="sources warn">
+    <div class="sources-label">資料來源</div>
+    <div class="source-item">台灣家庭照顧者關懷總會，照顧者調查報告，2021</div>
+    <div class="source-item">Pinquart & Sörensen, <em>Journal of Gerontology</em>, 2003</div>
+    <div class="source-item">國家發展委員會，高齡社會白皮書，2022</div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- S6 -->
+<section class="section reveal" id="s6">
+  <div class="section-header green">
+    <span class="section-num green">06</span>
+    <h2 class="section-title"><small class="green">實證比較</small>我們現在能做什麼？選項比較</h2>
+  </div>
+  <div class="core-msg green"><strong>醫學實證清楚指出，只有阻力訓練能真正逆轉肌少症。</strong>不是所有介入方式都一樣有效。</div>
+  <div class="chart-wrap">
+    <div class="chart-header">
+      <div>
+        <div class="chart-title">三種介入方式效果比較（雷達圖）</div>
+        <div class="chart-sub">評分維度：肌肉量改善、肌力提升、跌倒預防、實證強度、長期效益</div>
+      </div>
+      <div class="chart-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#1a5fad"></div>重量訓練</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#177a48"></div>物理治療</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#b83232"></div>針灸</div>
+      </div>
+    </div>
+    <div class="chart-canvas-wrap" style="height:300px">
+      <canvas id="radarChart"></canvas>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>介入方式</th><th>肌肉量</th><th>肌力</th><th>跌倒預防</th><th>實證強度</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>重量訓練（阻力訓練）</td>
+          <td><span class="badge good">✓ 顯著增加</span></td>
+          <td><span class="badge good">✓ 顯著改善</span></td>
+          <td><span class="badge good">✓ 有效</span></td>
+          <td><span class="badge good">強</span></td>
+        </tr>
+        <tr>
+          <td>物理治療（被動訓練）</td>
+          <td><span class="badge mid">△ 輕微</span></td>
+          <td><span class="badge mid">△ 輕微改善</span></td>
+          <td><span class="badge mid">△ 有限</span></td>
+          <td><span class="badge mid">中</span></td>
+        </tr>
+        <tr>
+          <td>針灸</td>
+          <td><span class="badge bad">✗ 無顯著效果</span></td>
+          <td><span class="badge bad">✗ 無顯著效果</span></td>
+          <td><span class="badge bad">✗ 無直接實證</span></td>
+          <td><span class="badge bad">弱</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="personal-note">
+    <div class="personal-note-label">關於奶奶目前的針灸治療</div>
+    <div class="personal-note-item">
+      <div class="personal-note-item-head">針灸能做到的事</div>
+      <p>針灸是台灣長者常見的保健方式，對部分症狀確實有緩解效果——尤其是<strong>慢性疼痛、關節不適與局部血流循環</strong>。奶奶目前進行的針灸治療，對跌倒後的不適感可能有所幫助，這一點值得繼續。</p>
+    </div>
+    <div class="personal-note-item">
+      <div class="personal-note-item-head">針灸對肌少症無法解決的問題</div>
+      <p>然而，肌少症的核心挑戰是<strong>肌肉量流失與肌力下降</strong>，這需要觸發肌肉蛋白質合成的機械刺激——而針灸的作用機制（神經調節、局部血流）無法提供此類刺激。目前醫學文獻在以下三個關鍵指標上，均無法為針灸建立足夠的實證：</p>
+      <ul class="action-list" style="margin-top:10px">
+        <li><div class="action-dot teal"></div><div><strong>肌肉量：</strong>無充分臨床實證證明針灸能增加高齡者骨骼肌肉量</div></li>
+        <li><div class="action-dot teal"></div><div><strong>肌力：</strong>無足夠實證顯示針灸能改善握力或下肢肌力的結構性問題</div></li>
+        <li><div class="action-dot teal"></div><div><strong>跌倒預防：</strong>系統性回顧研究未發現針灸對高齡者跌倒風險有顯著的直接預防效果</div></li>
+      </ul>
+    </div>
+    <div class="personal-note-item">
+      <div class="personal-note-item-head">現況的問題：治療缺口</div>
+      <p>針灸可以繼續，但<strong>它無法替代阻力訓練</strong>。目前奶奶的治療計畫只解決了「舒緩不適」的需求，肌少症的核心問題——肌肉量持續流失、肌力持續下降——尚未有任何針對性介入。這意味著奶奶每一天都在流失寶貴的肌肉，而現有的治療計畫無法阻止這個過程。</p>
+    </div>
+  </div>
+
+  <p class="body"><strong>重量訓練（阻力訓練）</strong>是目前唯一有強力實證能實際增加肌肉量的介入方式。80歲以上長者經過規律阻力訓練，肌力平均可提升 <strong>25～30%</strong>。每週2～3次、每次30～45分鐘即可產生顯著效果，需由熟悉高齡者的專業教練設計課程。</p>
+  <div class="chart-wrap">
+    <div class="chart-header">
+      <div>
+        <div class="chart-title">80歲以上長者阻力訓練成效——各項指標變化</div>
+        <div class="chart-sub">以訓練前為基準（100），顯示12週與24週後的相對提升幅度</div>
+      </div>
+      <div class="chart-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#1a5fad"></div>握力</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#177a48"></div>下肢肌力</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#2e80d8"></div>步行速度</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#0f7888"></div>平衡能力</div>
+      </div>
+    </div>
+    <div class="chart-canvas-wrap" style="height:260px">
+      <canvas id="resistanceChart"></canvas>
+    </div>
+    <p style="font-size:12px;color:var(--text-muted);margin-top:10px">* 數據基於 Fiatarone et al. (1994) 及 Liu & Latham (2009) 綜合整理，實際效果因個人狀況而異</p>
+  </div>
+  <div class="sources green">
+    <div class="sources-label">資料來源</div>
+    <div class="source-item">Fiatarone et al., <em>New England Journal of Medicine</em>, 1994（高齡阻力訓練實證）</div>
+    <div class="source-item">Liu & Latham, <em>Cochrane Database of Systematic Reviews</em>, 2009（阻力訓練系統性回顧）</div>
+    <div class="source-item">Shen et al., <em>Frontiers in Aging Neuroscience</em>, 2022（針灸與肌少症：實證強度評估）</div>
+    <div class="source-item">Kim et al., <em>Integrative Medicine Research</em>, 2021（針灸對肌肉功能之系統性回顧）</div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- S7 -->
+<section class="section reveal" id="s7">
+  <div class="section-header teal">
+    <span class="section-num teal">07</span>
+    <h2 class="section-title"><small class="teal">成本與尊嚴</small>現在花小錢 vs 未來花大錢</h2>
+  </div>
+  <div class="core-msg teal">積極介入的意義不只是省錢，而是為奶奶<strong>保留有尊嚴的餘生</strong>。</div>
+  <div class="cost-grid">
+    <div class="cost-card">
+      <div class="cost-head green">✓ 選項A：現在積極介入</div>
+      <div class="cost-row"><span>高齡專業教練（每週2次）</span><span>$4,000–6,000／月</span></div>
+      <div class="cost-row"><span>物理治療輔助（每週1次）</span><span>$2,000–3,000／月</span></div>
+      <div class="cost-total"><span>每月合計</span><span>約 $6,000–9,000</span></div>
+      <div class="cost-total" style="color:var(--green)"><span>持續2年總計</span><span>約 $14–22萬</span></div>
+    </div>
+    <div class="cost-card">
+      <div class="cost-head red">✗ 選項B：消極等待，進入長照</div>
+      <div class="cost-row"><span>外籍看護（24小時）</span><span>$25,000–30,000／月</span></div>
+      <div class="cost-row"><span>護理之家（中等品質）</span><span>$35,000–50,000／月</span></div>
+      <div class="cost-row"><span>醫療耗材與就診費用</span><span>$5,000–10,000／月</span></div>
+      <div class="cost-total"><span>每月合計</span><span>約 $35,000–60,000</span></div>
+      <div class="cost-total" style="color:var(--warn)"><span>持續7～8年總計</span><span>約 $294–576萬</span></div>
+    </div>
+  </div>
+  <div class="chart-wrap">
+    <div class="chart-header">
+      <div>
+        <div class="chart-title">費用比較（萬元）</div>
+        <div class="chart-sub">積極介入2年估算中位數 vs 長照7～8年費用估算中位數（Y 軸採對數刻度，以利兩者同時顯示）</div>
+      </div>
+    </div>
+    <div class="chart-canvas-wrap" style="height:220px">
+      <canvas id="costChart"></canvas>
+    </div>
+  </div>
+  <div class="highlight teal">
+    <p>積極介入的2年成本，<strong>不到長照總費用的1/10</strong>。介入成功可將奶奶進入長照的時間延後 2～4年，換算長照費用即節省 <strong>70～240萬</strong>。</p>
+  </div>
+  <div class="chart-wrap">
+    <div class="chart-header">
+      <div>
+        <div class="chart-title">介入時機 vs 10年累積照護費用</div>
+        <div class="chart-sub">越晚介入，長照期越長，累積費用差距越大</div>
+      </div>
+      <div class="chart-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#177a48"></div>現在介入（延後進入長照4年）</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#1a5fad"></div>延遲1年介入（延後3年）</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#b83232"></div>不介入（立即進入長照）</div>
+      </div>
+    </div>
+    <div class="chart-canvas-wrap" style="height:280px">
+      <canvas id="cumulativeCostChart"></canvas>
+    </div>
+    <div class="chart-annotation">
+      <div class="chart-annotation-item">
+        <span>▲ 曲線轉折點為進入長照時間點；介入期間年費約9萬，長照年費約42萬（估算中位數）</span>
+      </div>
+    </div>
+  </div>
+  <p class="body"><strong>但錢不是唯一的代價——健康餘命與生存尊嚴</strong><br>研究顯示，失能老人的憂鬱症盛行率高達 40～60%，其中「失去自主能力」是最主要的心理壓力來源。維持活動能力的老人在自我價值感、社交參與、生活滿意度上均顯著較高。</p>
+  <div class="highlight green">
+    <p>我們希望奶奶剩下的時間，是<strong>有尊嚴地自主生活</strong>，還是在病床上度過？<strong>這個選擇，現在還來得及。</strong></p>
+  </div>
+  <div class="sources teal">
+    <div class="sources-label">資料來源</div>
+    <div class="source-item">勞動部，外籍看護工薪資規定，2023</div>
+    <div class="source-item">衛福部長期照護機構收費標準調查，2022</div>
+    <div class="source-item">Pahor et al., <em>JAMA</em>, 2014（LIFE Study）</div>
+    <div class="source-item">Djernes, <em>Acta Psychiatrica Scandinavica</em>, 2006</div>
+    <div class="source-item">Stathi et al., <em>Journal of Aging and Physical Activity</em>, 2012</div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- S8 -->
+<section class="section reveal" id="s8">
+  <div class="section-header green">
+    <span class="section-num green">08</span>
+    <h2 class="section-title"><small class="green">結論</small>現在是最後的窗口</h2>
+  </div>
+  <div class="core-msg green">跌倒後6個月是功能恢復的<strong>黃金期</strong>。早期阻力訓練介入相較延遲介入，功能恢復效果高出 40%。</div>
+  <ul class="action-list">
+    <li><div class="action-dot teal"></div><div>肌少症介入效果與<strong>剩餘肌肉量</strong>直接相關——越早介入，起點越高，效果越好</div></li>
+    <li><div class="action-dot teal"></div><div>跌倒後的功能恢復期是<strong>介入的黃金窗口</strong>，此時肌肉神經系統仍有重塑可能</div></li>
+    <li><div class="action-dot teal"></div><div>等待本身就是一個選擇——而它的代價，前面已經說清楚了</div></li>
+  </ul>
+  <p class="body" style="margin-top:24px"><strong>我們需要共同討論的事項：</strong></p>
+  <ul class="action-list">
+    <li><div class="action-dot green"></div><div>為奶奶安排高齡功能性體能評估（了解目前肌力與平衡基準線）</div></li>
+    <li><div class="action-dot green"></div><div>尋找具高齡經驗的阻力訓練教練或物理治療師</div></li>
+    <li><div class="action-dot green"></div><div>確認物理治療輔助課程的安排方式</div></li>
+    <li><div class="action-dot green"></div><div>討論費用分擔方式與家人分工</div></li>
+    <li><div class="action-dot green"></div><div>建立定期溝通機制，追蹤奶奶的狀況變化</div></li>
+  </ul>
+  <div class="sources green">
+    <div class="sources-label">資料來源</div>
+    <div class="source-item">Handoll et al., <em>Cochrane Database of Systematic Reviews</em>, 2011</div>
+    <div class="source-item">Sherrington et al., <em>British Journal of Sports Medicine</em>, 2019</div>
+  </div>
+</section>
+
+</main>
+
+<!-- CLOSING -->
+<div class="closing">
+  <div class="closing-inner">
+    <div class="closing-eyebrow">醫學已經給了我們答案</div>
+    <p>
+      在所有選項中，唯一被實證能逆轉肌少症的方式，是阻力訓練。<br>
+      不是等待，不是希望，不是偏方——<br>
+      而是讓奶奶重新舉起自己的重量。
+    </p>
+    <a href="#s8" class="closing-cta">這件事，我們現在就可以開始。</a>
+  </div>
+</div>
+
+<script>
+// ── CHART DEFAULTS ──
+Chart.defaults.color = '#5e7296';
+Chart.defaults.borderColor = '#d8e4f0';
+Chart.defaults.font.family = "'Sora', 'Noto Sans TC', sans-serif";
+Chart.defaults.font.size = 13;
+
+// ── LIFESPAN CHART (S4) ── 修正 label 位置計算
+new Chart(document.getElementById('lifespanChart'), {
+  type: 'bar',
+  data: {
+    labels: ['台灣女性平均'],
+    datasets: [
+      {
+        label: '健康餘命',
+        data: [75.4],
+        backgroundColor: 'rgba(26,95,173,0.75)',
+        borderColor: '#1a5fad',
+        borderWidth: 1,
+        borderRadius: 4,
+      },
+      {
+        label: '失能期間',
+        data: [8.6],
+        backgroundColor: 'rgba(184,50,50,0.65)',
+        borderColor: '#b83232',
+        borderWidth: 1,
+        borderRadius: 4,
+      }
+    ]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}：${ctx.raw} 年` } }
+    },
+    scales: {
+      x: {
+        stacked: true, max: 90,
+        grid: { color: '#f0ece6' },
+        ticks: { callback: v => v + ' 歲' }
+      },
+      y: { stacked: true, grid: { display: false }, ticks: { display: false } }
+    }
+  },
+  plugins: [{
+    afterDraw(chart) {
+      const ctx = chart.ctx;
+      chart.data.datasets.forEach((ds, i) => {
+        const meta = chart.getDatasetMeta(i);
+        meta.data.forEach(bar => {
+          const val = ds.data[0];
+          if (val < 2) return;
+          // 水平 bar：base = 起點 x，x = 終點 x，中心 = (base + x) / 2
+          const cx = (bar.base + bar.x) / 2;
+          const cy = bar.y;
+          ctx.save();
+          ctx.fillStyle = '#fff';
+          ctx.font = 'bold 13px Sora, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(val + ' 年', cx, cy);
+          ctx.restore();
+        });
+      });
+    }
+  }]
+});
+
+// ── CLIFF CHART (S3) ── 預期 vs 實際功能退化
+new Chart(document.getElementById('cliffChart'), {
+  type: 'line',
+  data: {
+    labels: ['70歲', '72歲', '74歲', '76歲', '78歲', '80歲', '80.5歲', '81歲', '82歲', '83歲', '84歲', '85歲'],
+    datasets: [
+      {
+        label: '一般人預期（緩慢退化）',
+        data: [100, 97, 94, 91, 88, 85, 83, 80, 77, 75, 72, 69],
+        borderColor: 'rgba(23,122,72,0.8)',
+        borderWidth: 2,
+        borderDash: [7, 4],
+        fill: false,
+        tension: 0.35,
+        pointRadius: 0,
+        pointHoverRadius: 4,
+      },
+      {
+        label: '實際情況（跌倒後驟降）',
+        data: [100, 99, 98, 97, 95, 93, 62, 48, 40, 35, 31, 28],
+        borderColor: '#b83232',
+        borderWidth: 2.5,
+        fill: false,
+        tension: 0.15,
+        pointRadius: [0, 0, 0, 0, 0, 5, 5, 0, 0, 0, 0, 0],
+        pointBackgroundColor: [
+          'transparent','transparent','transparent','transparent','transparent',
+          '#b83232','#b83232',
+          'transparent','transparent','transparent','transparent','transparent'
+        ],
+        pointBorderColor: '#b83232',
+        pointHoverRadius: 4,
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    interaction: { mode: 'index', intersect: false },
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: ctx => ` ${ctx.dataset.label}：${ctx.raw}%`
+        }
+      }
+    },
+    scales: {
+      x: {
+        grid: { color: '#f0ece6' },
+        ticks: { maxRotation: 0, font: { size: 11 } }
+      },
+      y: {
+        min: 20, max: 110,
+        grid: { color: '#f0ece6' },
+        title: { display: true, text: '身體功能指數（%）', font: { size: 11 } },
+        ticks: { callback: v => v + '%' }
+      }
+    }
+  },
+  plugins: [{
+    afterDraw(chart) {
+      const ctx = chart.ctx;
+      const meta = chart.getDatasetMeta(1);
+      // 在 80歲（index=5）畫垂直標記線
+      const fallPoint = meta.data[5];
+      if (!fallPoint) return;
+      const x = fallPoint.x;
+      const top = chart.chartArea.top;
+      const bottom = chart.chartArea.bottom;
+
+      ctx.save();
+      ctx.strokeStyle = 'rgba(184,50,50,0.45)';
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(x, top);
+      ctx.lineTo(x, bottom);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // 標註文字
+      ctx.fillStyle = '#b83232';
+      ctx.font = 'bold 11px Sora, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('↓ 跌倒發生', x, top + 14);
+      ctx.restore();
+    }
+  }]
+});
+
+// ── RADAR CHART (S6) ──
+new Chart(document.getElementById('radarChart'), {
+  type: 'radar',
+  data: {
+    labels: ['肌肉量改善', '肌力提升', '跌倒預防', '實證強度', '長期效益'],
+    datasets: [
+      {
+        label: '重量訓練',
+        data: [95, 90, 88, 95, 92],
+        backgroundColor: 'rgba(26,95,173,0.12)',
+        borderColor: '#1a5fad',
+        borderWidth: 2.5,
+        pointBackgroundColor: '#1a5fad',
+        pointRadius: 4,
+      },
+      {
+        label: '物理治療',
+        data: [35, 45, 55, 55, 40],
+        backgroundColor: 'rgba(23,122,72,0.08)',
+        borderColor: 'rgba(23,122,72,0.75)',
+        borderWidth: 1.5,
+        pointBackgroundColor: '#177a48',
+        pointRadius: 3,
+        borderDash: [4, 3],
+      },
+      {
+        label: '針灸',
+        data: [10, 12, 10, 15, 10],
+        backgroundColor: 'rgba(184,50,50,0.06)',
+        borderColor: 'rgba(184,50,50,0.5)',
+        borderWidth: 1.5,
+        pointBackgroundColor: '#b83232',
+        pointRadius: 3,
+        borderDash: [2, 3],
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}：${ctx.raw}` } }
+    },
+    scales: {
+      r: {
+        min: 0, max: 100,
+        grid: { color: '#ece8e2' },
+        angleLines: { color: '#ece8e2' },
+        pointLabels: { color: '#2e3d5a', font: { size: 13 } },
+        ticks: { display: false }
+      }
+    }
+  }
+});
+
+// ── RESISTANCE TRAINING CHART (S6) ──
+new Chart(document.getElementById('resistanceChart'), {
+  type: 'bar',
+  data: {
+    labels: ['訓練前', '12週後', '24週後'],
+    datasets: [
+      {
+        label: '握力',
+        data: [100, 118, 126],
+        backgroundColor: 'rgba(26,95,173,0.7)',
+        borderColor: '#1a5fad',
+        borderWidth: 1,
+        borderRadius: 4,
+      },
+      {
+        label: '下肢肌力',
+        data: [100, 122, 130],
+        backgroundColor: 'rgba(23,122,72,0.65)',
+        borderColor: '#177a48',
+        borderWidth: 1,
+        borderRadius: 4,
+      },
+      {
+        label: '步行速度',
+        data: [100, 112, 120],
+        backgroundColor: 'rgba(46,128,216,0.6)',
+        borderColor: '#2e80d8',
+        borderWidth: 1,
+        borderRadius: 4,
+      },
+      {
+        label: '平衡能力',
+        data: [100, 119, 128],
+        backgroundColor: 'rgba(15,120,136,0.6)',
+        borderColor: '#0f7888',
+        borderWidth: 1,
+        borderRadius: 4,
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        display: true,
+        position: 'bottom',
+        labels: { usePointStyle: true, pointStyle: 'rect', padding: 16, font: { size: 12 } }
+      },
+      tooltip: {
+        callbacks: {
+          label: ctx => ` ${ctx.dataset.label}：${ctx.raw}（訓練前 = 100）`
+        }
+      }
+    },
+    scales: {
+      x: { grid: { display: false } },
+      y: {
+        min: 88,
+        grid: { color: '#f0ece6' },
+        title: { display: true, text: '相對指數（訓練前 = 100）', font: { size: 11 } },
+        ticks: { callback: v => v }
+      }
+    }
+  },
+  plugins: [{
+    afterDatasetsDraw(chart) {
+      // 在訓練前畫水平基準線
+      const ctx = chart.ctx;
+      const yScale = chart.scales.y;
+      const xScale = chart.scales.x;
+      const y = yScale.getPixelForValue(100);
+      ctx.save();
+      ctx.strokeStyle = 'rgba(94,114,150,0.4)';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(xScale.left, y);
+      ctx.lineTo(xScale.right, y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#5e7296';
+      ctx.font = '11px Sora, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('基準線', xScale.right + 4, y + 4);
+      ctx.restore();
+    }
+  }]
+});
+
+// ── COST CHART (S7) ── 修正：改用對數尺度呈現巨大差距
+new Chart(document.getElementById('costChart'), {
+  type: 'bar',
+  data: {
+    labels: ['積極介入（2年）', '長照費用（7～8年）'],
+    datasets: [{
+      data: [18, 435],
+      backgroundColor: ['rgba(26,95,173,0.65)', 'rgba(184,50,50,0.55)'],
+      borderColor: ['#1a5fad', '#b83232'],
+      borderWidth: 1,
+      borderRadius: 6,
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: ctx => ` 約 ${ctx.raw} 萬元` } }
+    },
+    scales: {
+      x: { grid: { display: false } },
+      y: {
+        type: 'logarithmic',
+        grid: { color: '#f0ece6' },
+        ticks: {
+          callback: v => {
+            if ([10, 20, 50, 100, 200, 500].includes(v)) return v + ' 萬';
+            return null;
+          }
+        }
+      }
+    }
+  },
+  plugins: [{
+    afterDatasetsDraw(chart) {
+      const ctx = chart.ctx;
+      const labels = ['約 18 萬', '約 435 萬'];
+      const colors = ['#1a5fad', '#b83232'];
+      chart.data.datasets.forEach((ds, i) => {
+        chart.getDatasetMeta(i).data.forEach((bar, j) => {
+          ctx.save();
+          ctx.fillStyle = colors[j];
+          ctx.font = 'bold 13px Sora, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(labels[j], bar.x, bar.y - 10);
+          ctx.restore();
+        });
+      });
+    }
+  }]
+});
+
+// ── CUMULATIVE COST CHART (S7) ──
+(function() {
+  const years = ['第1年', '第2年', '第3年', '第4年', '第5年', '第6年', '第7年', '第8年', '第9年', '第10年'];
+  // 現在介入：Y1-2介入9萬/年，Y3-4 維持0，Y5起長照42萬/年（延後4年進長照）
+  const interveneNow =  [9, 18, 18, 18,  60, 102, 144, 186, 228, 270];
+  // 延遲1年：Y1無費用，Y2-3介入9萬，Y4起長照42萬/年（延後3年）
+  const delayOneYear = [0,  9, 18,  60, 102, 144, 186, 228, 270, 312];
+  // 不介入：Y1起立即長照42萬/年
+  const noIntervene  = [42, 84, 126, 168, 210, 252, 294, 336, 378, 420];
+
+  new Chart(document.getElementById('cumulativeCostChart'), {
+    type: 'line',
+    data: {
+      labels: years,
+      datasets: [
+        {
+          label: '現在介入',
+          data: interveneNow,
+          borderColor: '#177a48',
+          backgroundColor: 'rgba(23,122,72,0.06)',
+          borderWidth: 2.5,
+          fill: false,
+          tension: 0.25,
+          pointRadius: 4,
+          pointBackgroundColor: '#177a48',
+        },
+        {
+          label: '延遲1年介入',
+          data: delayOneYear,
+          borderColor: '#1a5fad',
+          backgroundColor: 'rgba(26,95,173,0.05)',
+          borderWidth: 2,
+          fill: false,
+          tension: 0.25,
+          pointRadius: 3,
+          pointBackgroundColor: '#1a5fad',
+          borderDash: [5, 3],
+        },
+        {
+          label: '不介入',
+          data: noIntervene,
+          borderColor: '#b83232',
+          backgroundColor: 'rgba(184,50,50,0.05)',
+          borderWidth: 2,
+          fill: false,
+          tension: 0.25,
+          pointRadius: 3,
+          pointBackgroundColor: '#b83232',
+          borderDash: [3, 3],
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: {
+          display: true,
+          position: 'bottom',
+          labels: { usePointStyle: true, pointStyle: 'line', padding: 16, font: { size: 12 } }
+        },
+        tooltip: {
+          callbacks: {
+            label: ctx => ` ${ctx.dataset.label}：累積 ${ctx.raw} 萬元`
+          }
+        }
+      },
+      scales: {
+        x: { grid: { color: '#f0ece6' } },
+        y: {
+          min: 0,
+          grid: { color: '#f0ece6' },
+          title: { display: true, text: '累積費用（萬元）', font: { size: 11 } },
+          ticks: { callback: v => v + ' 萬' }
+        }
+      }
+    },
+    plugins: [{
+      afterDraw(chart) {
+        // 在第10年終點標示差距
+        const ctx = chart.ctx;
+        const meta0 = chart.getDatasetMeta(0);
+        const meta2 = chart.getDatasetMeta(2);
+        const lastGreen = meta0.data[9];
+        const lastRed   = meta2.data[9];
+        if (!lastGreen || !lastRed) return;
+        ctx.save();
+        ctx.font = 'bold 11px Sora, sans-serif';
+        ctx.fillStyle = '#177a48';
+        ctx.textAlign = 'right';
+        ctx.fillText('270 萬', lastGreen.x - 4, lastGreen.y - 6);
+        ctx.fillStyle = '#b83232';
+        ctx.fillText('420 萬', lastRed.x - 4, lastRed.y + 16);
+        ctx.restore();
+      }
+    }]
+  });
+})();
+
+// ── SCROLL PROGRESS BAR ──
+window.addEventListener('scroll', () => {
+  const scrolled = document.documentElement.scrollTop || document.body.scrollTop;
+  const total = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  document.getElementById('progressBar').style.width = (scrolled / total * 100) + '%';
+}, { passive: true });
+
+// ── SCROLL REVEAL ──
+const observer = new IntersectionObserver(
+  entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+  { threshold: 0.07 }
+);
+document.querySelectorAll('.reveal').forEach(r => observer.observe(r));
+
+// ── ACTIVE NAV ──
+const navObserver = new IntersectionObserver(
+  entries => entries.forEach(e => {
+    if (e.isIntersecting) {
+      document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+      const a = document.querySelector(`.nav-link[href="#${e.target.id}"]`);
+      if (a) a.classList.add('active');
+    }
+  }),
+  { threshold: 0.35 }
+);
+document.querySelectorAll('section[id]').forEach(s => navObserver.observe(s));
+</script>
+</body>
+</html>
